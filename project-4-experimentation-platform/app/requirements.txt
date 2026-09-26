@@ -1,0 +1,7 @@
+streamlit
+google-cloud-bigquery
+pandas
+numpy
+scipy
+statsmodels
+db-dtypes

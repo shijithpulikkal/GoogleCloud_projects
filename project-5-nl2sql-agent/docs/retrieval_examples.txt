@@ -1,0 +1,20 @@
+Question:
+Which users have the highest reputation?
+
+Top Retrieval:
+user_reputation
+users_table
+
+Outcome:
+Generated SQL successfully.
+
+
+Question:
+What are the most common tags?
+
+Top Retrieval:
+tags_table
+question_tags
+
+Outcome:
+Generated SQL successfully.

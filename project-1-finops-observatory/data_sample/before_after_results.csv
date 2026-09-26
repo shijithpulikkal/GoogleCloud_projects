@@ -1,0 +1,3 @@
+scenario,queries,gb_billed,est_cost_usd,avg_ms
+before,48,586.23,3.5781,8951.0
+after,24,1.49,0.0091,719.0

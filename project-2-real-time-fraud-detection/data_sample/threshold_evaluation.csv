@@ -1,0 +1,5 @@
+threshold,true_positives,false_positives,false_negatives,true_negatives,precision,recall
+20000,73,0,0,2932,1.0,1.0
+30000,73,0,0,2932,1.0,1.0
+50000,73,0,0,2932,1.0,1.0
+75000,26,0,47,2932,1.0,0.3561643835616438

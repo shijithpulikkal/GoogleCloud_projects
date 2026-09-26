@@ -1,0 +1,2 @@
+total_transactions,unique_txn_ids,records_over_60_sec_lag,records_over_60_sec_lag_pct,max_lag_seconds,avg_lag_over_60_sec
+3005,3005,1038,34.54,634,118.08

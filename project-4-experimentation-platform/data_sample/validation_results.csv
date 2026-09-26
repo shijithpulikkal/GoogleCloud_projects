@@ -1,0 +1,5 @@
+scenario,true_lift_pct,observed_lift_pct,significant,srm_flagged,interpretation
+clean_5pct_lift,5.0,4.95,True,False,Correctly detected effect
+no_effect_null,0.0,-0.25,False,False,Correctly not significant
+small_2pct_lift_underpowered,2.0,3.76,True,False,Under target sample size but still detected effect in this simulation
+srm_bug,5.0,5.14,True,True,Experiment invalid because SRM detected

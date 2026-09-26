@@ -1,0 +1,6 @@
+difficulty,mean,count,accuracy_pct
+adversarial,1.0,3,100.0
+easy,0.75,4,75.0
+hard,0.0,1,0.0
+impossible,1.0,1,100.0
+medium,0.3333333333333333,3,33.3

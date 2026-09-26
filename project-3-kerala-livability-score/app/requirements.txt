@@ -1,0 +1,6 @@
+streamlit
+streamlit-folium
+folium
+google-cloud-bigquery
+pandas
+db-dtypes

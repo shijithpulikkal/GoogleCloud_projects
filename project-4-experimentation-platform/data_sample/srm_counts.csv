@@ -1,0 +1,9 @@
+scenario,variant,users
+clean_5pct_lift,control,10012
+clean_5pct_lift,treatment,9988
+no_effect_null,control,9949
+no_effect_null,treatment,10051
+small_2pct_lift_underpowered,control,722
+small_2pct_lift_underpowered,treatment,778
+srm_bug,control,10412
+srm_bug,treatment,9588

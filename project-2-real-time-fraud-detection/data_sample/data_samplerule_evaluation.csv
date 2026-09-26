@@ -1,0 +1,2 @@
+total_transactions,true_positives,false_positives,false_negatives,true_negatives,recall,precision
+3005,73,0,0,2932,1.0,1.0

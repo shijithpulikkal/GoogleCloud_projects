@@ -1,0 +1,14 @@
+Which users earned the most badges?
+→ Refused
+
+Reason:
+Retrieval returned insufficient schema context describing
+the relationship between badges and users, causing the
+model to refuse the question.
+
+Show me 20 recent comments.
+→ Refused
+
+Reason:
+Schema documentation for comments was not detailed enough
+for the model to confidently generate SQL.

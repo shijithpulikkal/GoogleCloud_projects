@@ -1,0 +1,18 @@
+Overall Accuracy: 66.7%
+
+Correctly handled:
+- Highest reputation users
+- Most common tags
+- Most viewed questions
+- Questions by year
+- Top tags by average score
+- Impossible question refusal
+- Adversarial question refusal
+
+Known failures:
+- Badge aggregation questions
+- Recent comments query
+
+Conclusion:
+Retrieval quality strongly depends on the quality and
+coverage of schema documentation.

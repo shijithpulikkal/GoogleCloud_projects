@@ -1,0 +1,996 @@
+job_id,creation_time,run_date,statement_type,cache_hit,query,total_bytes_processed,total_bytes_billed,total_slot_ms,runtime_ms,error_reason,scenario,query_hash,est_cost_usd
+1013cea6-cf9e-4243-9667-50a725cd0dcb,2026-09-21 14:13:36.850000 UTC,2026-09-21,SELECT,false,"
+    SELECT *
+    FROM `bigquery-public-data.stackoverflow.posts_questions`
+    LIMIT 100
+    ",39911787345,39911948288,292,340,,before,fb9bb3edc5b967e4f3dacfa0ea63b0df1cd20e5f73a06f0f6e86d35d836fd3e9,0.22687315940856934
+a5b8204a-82d4-4df2-8f73-c45f2e4af085,2026-09-21 14:13:39.325000 UTC,2026-09-21,SELECT,false,"
+    SELECT *
+    FROM `bigquery-public-data.stackoverflow.posts_questions`
+    WHERE EXTRACT(YEAR FROM creation_date) = 2020
+    ",39911787345,39911948288,277165,18545,,before,564e40c4d9fafce13058ba4718f472a003e121ddf6ad660a6e7cc108f02a40ee,0.22687315940856934
+f1fd7bd3-a40c-46ba-b36b-126935decd03,2026-09-21 14:13:59.758000 UTC,2026-09-21,SELECT,false,"
+    SELECT tags, COUNT(*) AS c
+    FROM `bigquery-public-data.stackoverflow.posts_questions`
+    GROUP BY tags
+    ORDER BY c DESC
+    ",633545318,634388480,85924,11801,,before,6662801dc780d0c9e3897782f6ae312bbd8c07cfe2c823244b02826d8d3ed593,0.0036060810089111328
+f406bc4c-4a82-43d4-8f02-f79089278f7a,2026-09-21 14:14:12.949000 UTC,2026-09-21,SELECT,false,"
+    SELECT *
+    FROM `bigquery-public-data.stackoverflow.posts_answers`
+    ",,,2733380,22592,responseTooLarge,before,71c478732b6d3b91abdd718664976fbf57fe37bf2f7e48ea3f188b3770302d40,
+f618f674-bf42-4175-ac94-09a921a84fca,2026-09-21 14:14:36.325000 UTC,2026-09-21,SELECT,false,"
+    SELECT *
+    FROM `bigquery-public-data.stackoverflow.posts_questions`
+    WHERE score > 10
+    ",39911787345,39911948288,271236,37513,,before,73fedb1a625cd014af2df3f3a7354da9926a4baa22041c86c0a4553e1f74a5ec,0.22687315940856934
+90cdb6b5-d9ec-4b2f-aec4-0d9f980147b3,2026-09-21 14:15:15.348000 UTC,2026-09-21,SELECT,false,"
+    SELECT *
+    FROM `bigquery-public-data.stackoverflow.posts_questions`
+    WHERE DATE(creation_date) >= '2020-01-01'
+    ",39911787345,39911948288,729655,27585,,before,76ff841e6879acf9b041b874d0308ab8cfb9f2faf879d693c3b74208780f2347,0.22687315940856934
+1fd64292-bf17-4fd5-9e77-b5ab21340ff0,2026-09-21 14:15:44.207000 UTC,2026-09-21,SELECT,false,"
+    SELECT id, title, score, view_count
+    FROM `bigquery-public-data.stackoverflow.posts_questions`
+    ORDER BY view_count DESC
+    ",1856237610,1857028096,232040,10941,,before,196b5736c020a1d06d8ba4a8050ec9d2404a37da7ff47d209dd4b6089908728b,0.01055598258972168
+57bfb38d-9bd9-48c2-a4cc-5cb5d0e7ca28,2026-09-21 14:15:56.415000 UTC,2026-09-21,SELECT,false,"
+    SELECT owner_user_id, COUNT(*) AS answer_count
+    FROM `bigquery-public-data.stackoverflow.posts_answers`
+    GROUP BY owner_user_id
+    ORDER BY answer_count DESC
+    ",269293624,269484032,17829,3324,,before,546af615c26d0d56d58d1798a388c6c1cd26058486582ccf29a33f902c51a091,0.0015318393707275391
+928fca7b-2ffe-40ee-bf14-cca4fec79749,2026-09-21 14:16:06.663000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+        q.id,
+        q.title,
+        q.tags,
+        a.id AS answer_id,
+        a.score AS answer_score
+    FROM `bigquery-public-data.stackoverflow.posts_questions` AS q
+    JOIN `bigquery-public-data.stackoverflow.posts_answers` AS a
+        ON q.id = a.parent_id
+    WHERE q.score > 20
+    ",3122200768,3122659328,105655,10741,,before,18bde0ef53b1ff49c2dc6f907092e37312e3efef43bbd11931434cdaebf31ed6,0.017750263214111328
+3c6e3efb-6093-4cf3-aaef-d1ec34fd2ad6,2026-09-21 14:16:21.079000 UTC,2026-09-21,SELECT,false,"
+    SELECT *
+    FROM `bigquery-public-data.stackoverflow.posts_questions`
+    WHERE LOWER(title) LIKE '%python%'
+    ",39911787345,39911948288,332190,14102,,before,b3c8fbbc90c9625eade3dc5e2842b3080935817ff6e586e8d6b3e0f960fe8b17,0.22687315940856934
+722261a6-af0d-4ac3-860e-be211f95de10,2026-09-21 14:16:36.853000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+        EXTRACT(YEAR FROM creation_date) AS creation_year,
+        COUNT(*) AS question_count,
+        AVG(score) AS avg_score,
+        AVG(view_count) AS avg_views
+    FROM `bigquery-public-data.stackoverflow.posts_questions`
+    GROUP BY creation_year
+    ORDER BY creation_year
+    ",552483048,552599552,4833,543,,before,75f11e7230cc22572e5bacd9e928c877a969a5e0355dfdd7c236c7f2dbd2581f,0.0031411647796630859
+0d23c660-4c7c-4fa5-915b-e8cdc67ada24,2026-09-21 14:16:38.538000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+        q.id AS question_id,
+        a.id AS answer_id
+    FROM (
+        SELECT id
+        FROM `bigquery-public-data.stackoverflow.posts_questions`
+        LIMIT 1000
+    ) AS q
+    CROSS JOIN (
+        SELECT id
+        FROM `bigquery-public-data.stackoverflow.posts_answers`
+        LIMIT 1000
+    ) AS a
+    ",456353968,457179136,3432,1111,,before,cb7ac5a74284db7a341340ffeb8f9bcbe896db79cd42edf8fb87447492577cad,0.0025987625122070312
+ae034e95-5ced-4042-bd45-6cd9f982c5ce,2026-09-21 14:16:40.892000 UTC,2026-09-21,SELECT,false,"
+    SELECT *
+    FROM `bigquery-public-data.stackoverflow.users`
+    LIMIT 500
+    ",3366419070,3366977536,1449,394,,before,6656fbaef19066bd87ba748925f7532b4432903af1d810da41920b43e41579f0,0.01913905143737793
+c475a7ed-6c37-435c-93d2-28513d1425af,2026-09-21 14:16:42.424000 UTC,2026-09-21,SELECT,false,"
+    SELECT nonexistent_column
+    FROM `bigquery-public-data.stackoverflow.posts_questions`
+    ",,,,79,invalidQuery,before,,
+608ee86d-57ef-42c9-b4fa-c2628d781aff,2026-09-21 14:16:43.157000 UTC,2026-09-21,,,"
+    SELECT *
+    FROM `bigquery-public-data.stackoverflow.table_does_not_exist`
+    ",,,,0,notFound,before,,
+fc1dae53-3f35-49b1-8460-310ec59fedb4,2026-09-21 14:16:43.744000 UTC,2026-09-21,SELECT,false,"
+    SELECT THIS_FUNCTION_DOES_NOT_EXIST(title)
+    FROM `bigquery-public-data.stackoverflow.posts_questions`
+    ",,,,60,invalidQuery,before,,
+b6b348cf-b632-4a01-8c1a-ae5fc2989d47,2026-09-21 14:16:44.434000 UTC,2026-09-21,SELECT,false,"
+    SELECT *
+    FROM `bigquery-public-data.stackoverflow.posts_questions`
+    LIMIT 100
+    ",39911787345,39911948288,332,310,,before,fb9bb3edc5b967e4f3dacfa0ea63b0df1cd20e5f73a06f0f6e86d35d836fd3e9,0.22687315940856934
+3385ede7-48fe-4e4d-8ec6-bf25358e3b0a,2026-09-21 14:16:45.862000 UTC,2026-09-21,SELECT,false,"
+    SELECT *
+    FROM `bigquery-public-data.stackoverflow.posts_questions`
+    WHERE EXTRACT(YEAR FROM creation_date) = 2020
+    ",39911787345,39911948288,288869,13460,,before,564e40c4d9fafce13058ba4718f472a003e121ddf6ad660a6e7cc108f02a40ee,0.22687315940856934
+4acb9262-fc56-40f9-badb-79c3d8570f6d,2026-09-21 14:17:00.627000 UTC,2026-09-21,SELECT,false,"
+    SELECT tags, COUNT(*) AS c
+    FROM `bigquery-public-data.stackoverflow.posts_questions`
+    GROUP BY tags
+    ORDER BY c DESC
+    ",633545318,634388480,106037,9629,,before,6662801dc780d0c9e3897782f6ae312bbd8c07cfe2c823244b02826d8d3ed593,0.0036060810089111328
+8f22bb64-fda1-4482-bd27-cc194a560033,2026-09-21 14:17:11.698000 UTC,2026-09-21,SELECT,false,"
+    SELECT *
+    FROM `bigquery-public-data.stackoverflow.posts_answers`
+    ",,,2694427,17845,responseTooLarge,before,71c478732b6d3b91abdd718664976fbf57fe37bf2f7e48ea3f188b3770302d40,
+42b554fd-b9ac-455a-bba4-18730c7c58d3,2026-09-21 14:17:30.464000 UTC,2026-09-21,SELECT,false,"
+    SELECT *
+    FROM `bigquery-public-data.stackoverflow.posts_questions`
+    WHERE score > 10
+    ",39911787345,39911948288,245855,33724,,before,73fedb1a625cd014af2df3f3a7354da9926a4baa22041c86c0a4553e1f74a5ec,0.22687315940856934
+d18bec6a-09ae-4393-818b-d5cc33989492,2026-09-21 14:18:06.740000 UTC,2026-09-21,SELECT,false,"
+    SELECT *
+    FROM `bigquery-public-data.stackoverflow.posts_questions`
+    WHERE DATE(creation_date) >= '2020-01-01'
+    ",39911787345,39911948288,692336,24025,,before,76ff841e6879acf9b041b874d0308ab8cfb9f2faf879d693c3b74208780f2347,0.22687315940856934
+ffe9cf0a-ee9b-4b59-964f-c996f1251111,2026-09-21 14:18:32.176000 UTC,2026-09-21,SELECT,false,"
+    SELECT id, title, score, view_count
+    FROM `bigquery-public-data.stackoverflow.posts_questions`
+    ORDER BY view_count DESC
+    ",1856237610,1857028096,222222,9511,,before,196b5736c020a1d06d8ba4a8050ec9d2404a37da7ff47d209dd4b6089908728b,0.01055598258972168
+40517acb-baba-482c-a702-f20c331116bc,2026-09-21 14:18:42.957000 UTC,2026-09-21,SELECT,false,"
+    SELECT owner_user_id, COUNT(*) AS answer_count
+    FROM `bigquery-public-data.stackoverflow.posts_answers`
+    GROUP BY owner_user_id
+    ORDER BY answer_count DESC
+    ",269293624,269484032,18748,3328,,before,546af615c26d0d56d58d1798a388c6c1cd26058486582ccf29a33f902c51a091,0.0015318393707275391
+4b587125-ad27-488a-b2f2-416eb59e4110,2026-09-21 14:18:47.479000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+        q.id,
+        q.title,
+        q.tags,
+        a.id AS answer_id,
+        a.score AS answer_score
+    FROM `bigquery-public-data.stackoverflow.posts_questions` AS q
+    JOIN `bigquery-public-data.stackoverflow.posts_answers` AS a
+        ON q.id = a.parent_id
+    WHERE q.score > 20
+    ",3122200768,3122659328,109052,5513,,before,18bde0ef53b1ff49c2dc6f907092e37312e3efef43bbd11931434cdaebf31ed6,0.017750263214111328
+209b598b-43b9-407c-841b-580ca9caea1a,2026-09-21 14:18:54.467000 UTC,2026-09-21,SELECT,false,"
+    SELECT *
+    FROM `bigquery-public-data.stackoverflow.posts_questions`
+    WHERE LOWER(title) LIKE '%python%'
+    ",39911787345,39911948288,332126,12336,,before,b3c8fbbc90c9625eade3dc5e2842b3080935817ff6e586e8d6b3e0f960fe8b17,0.22687315940856934
+2b92e3b0-89e1-4628-b9ac-25490178307a,2026-09-21 14:19:08.293000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+        EXTRACT(YEAR FROM creation_date) AS creation_year,
+        COUNT(*) AS question_count,
+        AVG(score) AS avg_score,
+        AVG(view_count) AS avg_views
+    FROM `bigquery-public-data.stackoverflow.posts_questions`
+    GROUP BY creation_year
+    ORDER BY creation_year
+    ",552483048,552599552,3793,632,,before,75f11e7230cc22572e5bacd9e928c877a969a5e0355dfdd7c236c7f2dbd2581f,0.0031411647796630859
+ca6b5162-8c36-47f9-ab1d-d627a65cc5a8,2026-09-21 14:19:10.035000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+        q.id AS question_id,
+        a.id AS answer_id
+    FROM (
+        SELECT id
+        FROM `bigquery-public-data.stackoverflow.posts_questions`
+        LIMIT 1000
+    ) AS q
+    CROSS JOIN (
+        SELECT id
+        FROM `bigquery-public-data.stackoverflow.posts_answers`
+        LIMIT 1000
+    ) AS a
+    ",456353968,457179136,3678,1074,,before,cb7ac5a74284db7a341340ffeb8f9bcbe896db79cd42edf8fb87447492577cad,0.0025987625122070312
+3f40c186-b2e7-447d-ba67-3354551e36e3,2026-09-21 14:19:12.286000 UTC,2026-09-21,SELECT,false,"
+    SELECT *
+    FROM `bigquery-public-data.stackoverflow.users`
+    LIMIT 500
+    ",3366419070,3366977536,256,236,,before,6656fbaef19066bd87ba748925f7532b4432903af1d810da41920b43e41579f0,0.01913905143737793
+705195b6-8a68-4222-8c5b-9262855badb0,2026-09-21 14:19:13.905000 UTC,2026-09-21,SELECT,false,"
+    SELECT nonexistent_column
+    FROM `bigquery-public-data.stackoverflow.posts_questions`
+    ",,,,63,invalidQuery,before,,
+e27d6cd7-6cb3-4cbe-8959-c7997bb569db,2026-09-21 14:19:14.593000 UTC,2026-09-21,,,"
+    SELECT *
+    FROM `bigquery-public-data.stackoverflow.table_does_not_exist`
+    ",,,,0,notFound,before,,
+f1ebd1fa-67f6-406a-8a97-1dede594a80c,2026-09-21 14:19:15.175000 UTC,2026-09-21,SELECT,false,"
+    SELECT THIS_FUNCTION_DOES_NOT_EXIST(title)
+    FROM `bigquery-public-data.stackoverflow.posts_questions`
+    ",,,,71,invalidQuery,before,,
+3282bb9e-c851-4a4f-8db0-fbb663d945c8,2026-09-21 14:19:15.846000 UTC,2026-09-21,SELECT,false,"
+    SELECT *
+    FROM `bigquery-public-data.stackoverflow.posts_questions`
+    LIMIT 100
+    ",39911787345,39911948288,288,243,,before,fb9bb3edc5b967e4f3dacfa0ea63b0df1cd20e5f73a06f0f6e86d35d836fd3e9,0.22687315940856934
+f8a472b0-a339-4407-aadc-a08ee186db25,2026-09-21 14:19:17.252000 UTC,2026-09-21,SELECT,false,"
+    SELECT *
+    FROM `bigquery-public-data.stackoverflow.posts_questions`
+    WHERE EXTRACT(YEAR FROM creation_date) = 2020
+    ",39911787345,39911948288,308464,14061,,before,564e40c4d9fafce13058ba4718f472a003e121ddf6ad660a6e7cc108f02a40ee,0.22687315940856934
+619d9b10-42ad-445b-97e2-16a35baebafc,2026-09-21 14:19:32.696000 UTC,2026-09-21,SELECT,false,"
+    SELECT tags, COUNT(*) AS c
+    FROM `bigquery-public-data.stackoverflow.posts_questions`
+    GROUP BY tags
+    ORDER BY c DESC
+    ",633545318,634388480,86978,10884,,before,6662801dc780d0c9e3897782f6ae312bbd8c07cfe2c823244b02826d8d3ed593,0.0036060810089111328
+b395e208-24ee-48af-a1aa-3b5575cc7520,2026-09-21 14:19:44.830000 UTC,2026-09-21,SELECT,false,"
+    SELECT *
+    FROM `bigquery-public-data.stackoverflow.posts_answers`
+    ",,,2607609,20052,responseTooLarge,before,71c478732b6d3b91abdd718664976fbf57fe37bf2f7e48ea3f188b3770302d40,
+b6368e16-0c92-452b-8ee1-c19a21a065d9,2026-09-21 14:20:05.738000 UTC,2026-09-21,SELECT,false,"
+    SELECT *
+    FROM `bigquery-public-data.stackoverflow.posts_questions`
+    WHERE score > 10
+    ",39911787345,39911948288,220807,17668,,before,73fedb1a625cd014af2df3f3a7354da9926a4baa22041c86c0a4553e1f74a5ec,0.22687315940856934
+aeed57fe-faf7-4166-8ccd-e912f5538536,2026-09-21 14:20:24.829000 UTC,2026-09-21,SELECT,false,"
+    SELECT *
+    FROM `bigquery-public-data.stackoverflow.posts_questions`
+    WHERE DATE(creation_date) >= '2020-01-01'
+    ",39911787345,39911948288,698332,27572,,before,76ff841e6879acf9b041b874d0308ab8cfb9f2faf879d693c3b74208780f2347,0.22687315940856934
+a69e27c2-2533-4fca-a583-0ef6431217d6,2026-09-21 14:20:53.622000 UTC,2026-09-21,SELECT,false,"
+    SELECT id, title, score, view_count
+    FROM `bigquery-public-data.stackoverflow.posts_questions`
+    ORDER BY view_count DESC
+    ",1856237610,1857028096,255267,17731,,before,196b5736c020a1d06d8ba4a8050ec9d2404a37da7ff47d209dd4b6089908728b,0.01055598258972168
+4fc5aa71-8806-4253-82d7-d34f58732219,2026-09-21 14:21:12.495000 UTC,2026-09-21,SELECT,false,"
+    SELECT owner_user_id, COUNT(*) AS answer_count
+    FROM `bigquery-public-data.stackoverflow.posts_answers`
+    GROUP BY owner_user_id
+    ORDER BY answer_count DESC
+    ",269293624,269484032,18252,2390,,before,546af615c26d0d56d58d1798a388c6c1cd26058486582ccf29a33f902c51a091,0.0015318393707275391
+36e97149-c994-4e85-b9a4-94fcfcf57d9f,2026-09-21 14:21:16.371000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+        q.id,
+        q.title,
+        q.tags,
+        a.id AS answer_id,
+        a.score AS answer_score
+    FROM `bigquery-public-data.stackoverflow.posts_questions` AS q
+    JOIN `bigquery-public-data.stackoverflow.posts_answers` AS a
+        ON q.id = a.parent_id
+    WHERE q.score > 20
+    ",3122200768,3122659328,130874,5794,,before,18bde0ef53b1ff49c2dc6f907092e37312e3efef43bbd11931434cdaebf31ed6,0.017750263214111328
+5fa96d46-7dbc-40d4-804e-e221b0efa629,2026-09-21 14:21:24.078000 UTC,2026-09-21,SELECT,false,"
+    SELECT *
+    FROM `bigquery-public-data.stackoverflow.posts_questions`
+    WHERE LOWER(title) LIKE '%python%'
+    ",39911787345,39911948288,366836,14021,,before,b3c8fbbc90c9625eade3dc5e2842b3080935817ff6e586e8d6b3e0f960fe8b17,0.22687315940856934
+0ccb3d42-e305-45af-8efb-a041c1c9b341,2026-09-21 14:21:39.428000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+        EXTRACT(YEAR FROM creation_date) AS creation_year,
+        COUNT(*) AS question_count,
+        AVG(score) AS avg_score,
+        AVG(view_count) AS avg_views
+    FROM `bigquery-public-data.stackoverflow.posts_questions`
+    GROUP BY creation_year
+    ORDER BY creation_year
+    ",552483048,552599552,10639,826,,before,75f11e7230cc22572e5bacd9e928c877a969a5e0355dfdd7c236c7f2dbd2581f,0.0031411647796630859
+bebfecfe-98f1-4eb3-b765-b78269806af1,2026-09-21 14:21:41.301000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+        q.id AS question_id,
+        a.id AS answer_id
+    FROM (
+        SELECT id
+        FROM `bigquery-public-data.stackoverflow.posts_questions`
+        LIMIT 1000
+    ) AS q
+    CROSS JOIN (
+        SELECT id
+        FROM `bigquery-public-data.stackoverflow.posts_answers`
+        LIMIT 1000
+    ) AS a
+    ",456353968,457179136,9470,1080,,before,cb7ac5a74284db7a341340ffeb8f9bcbe896db79cd42edf8fb87447492577cad,0.0025987625122070312
+e3bafd74-5c36-4f20-b35d-4d5d07eb4cbf,2026-09-21 14:21:43.442000 UTC,2026-09-21,SELECT,false,"
+    SELECT *
+    FROM `bigquery-public-data.stackoverflow.users`
+    LIMIT 500
+    ",3366419070,3366977536,237,237,,before,6656fbaef19066bd87ba748925f7532b4432903af1d810da41920b43e41579f0,0.01913905143737793
+cc65a710-6108-4294-94de-bf982286732a,2026-09-21 14:21:58.647000 UTC,2026-09-21,SELECT,false,"
+    SELECT nonexistent_column
+    FROM `bigquery-public-data.stackoverflow.posts_questions`
+    ",,,,5615,invalidQuery,before,,
+82be9842-75cc-43a9-882e-884640a52dfb,2026-09-21 14:22:30.236000 UTC,2026-09-21,,,"
+    SELECT *
+    FROM `bigquery-public-data.stackoverflow.table_does_not_exist`
+    ",,,,0,notFound,before,,
+a59b9d8f-9429-4ef5-96f3-01755ff4e9e5,2026-09-21 14:22:30.919000 UTC,2026-09-21,SELECT,false,"
+    SELECT THIS_FUNCTION_DOES_NOT_EXIST(title)
+    FROM `bigquery-public-data.stackoverflow.posts_questions`
+    ",,,,47,invalidQuery,before,,
+job_SwKq8-_biCrWAw5mwSgEB4FiWpNd,2026-09-21 14:31:19.862000 UTC,2026-09-21,SELECT,false,"SELECT *
+FROM `finops-observatory.finops.v_jobs`
+ORDER BY creation_time DESC
+LIMIT 100;",0,0,1319,1491,,,c8ec33b92a4f2e189cdd0c90b3ff8d44e4448148565f9216aba6123f71ffc14e,0.0
+job_ELu9tYqKCjae1XY6YKp4UR99kvCh,2026-09-21 14:35:57.500000 UTC,2026-09-21,CREATE_TABLE_AS_SELECT,false,"CREATE TABLE IF NOT EXISTS `finops-observatory.finops.jobs_history`
+PARTITION BY run_date
+AS
+SELECT *
+FROM `finops-observatory.finops.v_jobs`
+WHERE 1 = 0;",0,0,225,1573,,,c1ed4c5b58f905232a469c300ef834b5f57d97a1989e0c88c438f4c0436228d3,0.0
+job_iDZmfpYLsvX0je8Pd76dQ5TleciR,2026-09-21 14:37:17.463000 UTC,2026-09-21,INSERT,false,"INSERT INTO `finops-observatory.finops.jobs_history`
+SELECT *
+FROM `finops-observatory.finops.v_jobs`;",0,0,1302,2391,,,39af2e9eeffac4d549f5ab6b9f8ad66632e45c1bd2ed39ba75402e9647b7b6de,0.0
+job_YQ_bK-RRCkEk0TWSepL4RbE7GyuW,2026-09-21 14:38:59.844000 UTC,2026-09-21,SELECT,false,"SELECT
+  COUNT(*) AS total_jobs,
+  MIN(run_date) AS earliest_date,
+  MAX(run_date) AS latest_date
+FROM `finops-observatory.finops.jobs_history`;",400,10485760,39,223,,,0b170b37ffc4abe15e0ee518669378a32576880db57e7e4d5333b2ab9fd45d98,5.9604644775390625e-05
+job_t6RYmFsAzFBL5iMFXw2tao-s_LdU,2026-09-21 14:42:08.658000 UTC,2026-09-21,INSERT,false,"INSERT INTO `finops-observatory.finops.jobs_history`
+SELECT v.*
+FROM `finops-observatory.finops.v_jobs` AS v
+WHERE NOT EXISTS (
+  SELECT 1
+  FROM `finops-observatory.finops.jobs_history` AS h
+  WHERE h.job_id = v.job_id
+);",1892,31457280,8234,2475,,,d3670509049095ff943ab3f2473beecfad291bb68cb64a7bf30ecb7b79125925,0.00017881393432617188
+scheduled_query_6ab66364-0000-2d03-aea0-d43a2cc7c067,2026-09-21 14:46:54.963000 UTC,2026-09-21,INSERT,false,"INSERT INTO `finops-observatory.finops.jobs_history`
+SELECT v.*
+FROM `finops-observatory.finops.v_jobs` AS v
+WHERE NOT EXISTS (
+  SELECT 1
+  FROM `finops-observatory.finops.jobs_history` AS h
+  WHERE h.job_id = v.job_id
+);",1960,31457280,1578,2546,,,d3670509049095ff943ab3f2473beecfad291bb68cb64a7bf30ecb7b79125925,0.00017881393432617188
+job_FinlkBIBbPlPWZr_Plpk8iCpr164,2026-09-21 14:48:25.298000 UTC,2026-09-21,,,"SELECT
+  scenario,
+  CO*NT(*) AS jobs,
+  ROUND(SUM(total_b*tes_billed) / POW(1024, 3), 2) AS *b_billed
+FROM `finops-observatory.*inops.jobs_history`
+GROUP BY scena*io
+ORDER BY jobs DESC;",,,,0,invalidQuery,,,
+job_BWWnAL15AQ87S3ZtRHs-WWxF_Iue,2026-09-21 14:49:38.834000 UTC,2026-09-21,SELECT,false,"SELECT
+  scenario,
+  COUNT(*) AS jobs,
+  ROUND(SUM(total_bytes_billed) / POW(1024, 3), 2) AS gb_billed
+FROM `finops-observatory.finops.jobs_history`
+GROUP BY scenario
+ORDER BY jobs DESC;",712,10485760,46,214,,,bee83862e4a16f7becc8bc33a422f78b376ebe8902af077c84f748fcd26c534c,5.9604644775390625e-05
+job_v6qLpski27e9s_07XO5IdsV-5XTV,2026-09-21 14:52:50.820000 UTC,2026-09-21,CREATE_VIEW,false,"CREATE OR REPLACE VIEW finops.v_antipatterns AS
+SELECT
+  *,
+  REGEXP_CONTAINS(query, r'(?i)select\s+\*') AS select_star,
+
+  NOT REGEXP_CONTAINS(query, r'(?i)\bwhere\b')
+    AND total_bytes_billed > 1e9 AS full_scan_no_filter,
+
+  REGEXP_CONTAINS(query, r'(?i)order\s+by')
+    AND NOT REGEXP_CONTAINS(query, r'(?i)\blimit\b') AS orderby_no_limit,
+
+  REGEXP_CONTAINS(query, r'(?i)extract\(|date\(|cast\(')
+    AND REGEXP_CONTAINS(query, r'(?i)\bwhere\b') AS function_on_filter_col,
+
+  COUNT(*) OVER (
+    PARTITION BY query_hash
+  ) AS times_run,
+
+  SUM(total_bytes_billed) OVER (
+    PARTITION BY query_hash
+  ) AS hash_total_bytes
+
+FROM finops.v_jobs
+WHERE error_reason IS NULL;",0,0,,401,,,5f2414811de8c814ff0fbd751d416fe9201c2c3d0056168fafaaf13cef43d001,0.0
+job_gbikQEbrb_LqPkBbAS2sqit_ksuy,2026-09-21 14:54:01.172000 UTC,2026-09-21,SELECT,false,"SELECT
+  scenario,
+  COUNT(*) AS total_queries,
+  COUNTIF(select_star) AS select_star_queries,
+  COUNTIF(full_scan_no_filter) AS full_scan_queries,
+  COUNTIF(orderby_no_limit) AS orderby_no_limit_queries,
+  COUNTIF(function_on_filter_col) AS function_filter_queries
+FROM `finops-observatory.finops.v_antipatterns`
+WHERE scenario = 'before'
+GROUP BY scenario;",0,0,1093,1337,,,c6771d4fa43657a863d54ff8f8fddff295cfdcf814685903adb4ed94fd5bed46,0.0
+job_TdYmvbfIsFVflg0G0ND_CuUwJUUI,2026-09-21 14:54:43.833000 UTC,2026-09-21,SELECT,false,"SELECT
+  query_hash,
+  ANY_VALUE(query) AS sample_query,
+  MAX(times_run) AS times_run,
+  ROUND(MAX(hash_total_bytes) / POW(1024, 3), 2) AS total_gb_billed
+FROM `finops-observatory.finops.v_antipatterns`
+WHERE scenario = 'before'
+  AND query_hash IS NOT NULL
+GROUP BY query_hash
+ORDER BY MAX(hash_total_bytes) DESC
+LIMIT 10;",0,0,8318,1343,,,4a2883f78dee595bbcdf461946b1c4850da9be045ad258ba82e3faa64b288334,0.0
+job_t-vxV6XAsDZvC0CVZX4_2XltEHgU,2026-09-21 14:55:33.637000 UTC,2026-09-21,SELECT,false,"SELECT
+  query_hash,
+  ANY_VALUE(query) AS sample_query,
+  MAX(times_run) AS times_run,
+  ROUND(MAX(hash_total_bytes) / POW(1024, 3), 2) AS total_gb_billed
+FROM `finops-observatory.finops.v_antipatterns`
+WHERE scenario = 'before'
+  AND times_run > 2
+  AND cache_hit = FALSE
+  AND query_hash IS NOT NULL
+GROUP BY query_hash
+ORDER BY MAX(hash_total_bytes) DESC;",0,0,4763,1608,,,573b7f1a18b76027e0f5765b9553c985df2e64b67e8c18625be2c80efe81ae35,0.0
+job_3IuDU87O5yj0tlFu2OmwM9w-8plr,2026-09-21 14:56:10.366000 UTC,2026-09-21,SELECT,false,"SELECT
+  query_hash,
+  select_star,
+  full_scan_no_filter,
+  orderby_no_limit,
+  function_on_filter_col,
+  times_run,
+  ROUND(total_bytes_billed / POW(1024, 3), 2) AS gb_billed,
+  query
+FROM `finops-observatory.finops.v_antipatterns`
+WHERE scenario = 'before'
+  AND (
+    select_star
+    OR full_scan_no_filter
+    OR orderby_no_limit
+    OR function_on_filter_col
+  )
+ORDER BY total_bytes_billed DESC
+LIMIT 20;",0,0,16410,1361,,,b60d0d763a9c482349961cc46bea6aeaa54199e2e68d85ab9fbf4d0fe60448b4,0.0
+job_frwbkcTSEwip0ZzeL0KfX_0TAEvh,2026-09-21 14:59:43.430000 UTC,2026-09-21,CREATE_TABLE_AS_SELECT,false,"CREATE OR REPLACE TABLE finops.questions_opt
+PARTITION BY DATE(creation_date)
+CLUSTER BY tags
+OPTIONS (require_partition_filter = TRUE) AS
+SELECT
+  id,
+  title,
+  creation_date,
+  score,
+  view_count,
+  tags
+FROM `bigquery-public-data.stackoverflow.posts_questions`;",,,14551224,9160,invalidQuery,,77ab6e4e33763fa44a10707b37b5aa0f7d1cf7a8f01db7764df36b61f46fb0dc,
+job_qmlKBlTj0rwF3kZvHB6Yp3P1u44X,2026-09-21 15:01:09.062000 UTC,2026-09-21,CREATE_TABLE_AS_SELECT,false,"CREATE OR REPLACE TABLE finops.questions_opt
+PARTITION BY DATE(creation_date)
+CLUSTER BY tags
+OPTIONS (require_partition_filter = TRUE) AS
+SELECT
+  id,
+  title,
+  creation_date,
+  score,
+  view_count,
+  tags
+FROM `bigquery-public-data.stackoverflow.posts_questions`
+WHERE creation_date >= TIMESTAMP('2018-01-01');",2673943944,2674917376,2631145,28152,,,4052eb1082613cb974786458dd2c63281c8b43f48fd9d6862cd807af1e9b94de,0.015205144882202148
+20d1b8ff-c823-4e20-a0cf-f264edd494c8,2026-09-21 15:07:41.107000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+      id,
+      title,
+      creation_date,
+      score,
+      view_count,
+      tags
+    FROM `finops-observatory.finops.questions_opt`
+    WHERE creation_date >= '2020-01-01'
+      AND creation_date < '2021-01-01'
+    LIMIT 100
+    ",384211,10485760,271,774,,after,b84e0af67f0e7381a2551e194d734161e049355d7c96be4939fbe5f839c11156,5.9604644775390625e-05
+de6119a1-048d-4db9-9374-04ac4d6dc07e,2026-09-21 15:07:43.028000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+      id,
+      title,
+      creation_date,
+      score,
+      view_count,
+      tags
+    FROM `finops-observatory.finops.questions_opt`
+    WHERE creation_date >= '2020-01-01'
+      AND creation_date < '2021-01-01'
+    LIMIT 500
+    ",1698882,10485760,182,593,,after,b84e0af67f0e7381a2551e194d734161e049355d7c96be4939fbe5f839c11156,5.9604644775390625e-05
+f35b0b9e-ff04-463c-a6f1-a726103ae9a2,2026-09-21 15:07:45.312000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+      tags,
+      COUNT(*) AS question_count
+    FROM `finops-observatory.finops.questions_opt`
+    WHERE creation_date >= '2020-01-01'
+      AND creation_date < '2021-01-01'
+    GROUP BY tags
+    ORDER BY question_count DESC
+    LIMIT 100
+    ",69434206,70254592,18841,752,,after,7d88bf4698b37c1018983f2848eaee3807277de3e969ec83b79b388436a3ec6b,0.00039935111999511719
+a4641f51-2563-4cef-afe5-241bbfbc6546,2026-09-21 15:07:47.066000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+      id,
+      title,
+      creation_date,
+      score,
+      view_count,
+      tags
+    FROM `finops-observatory.finops.questions_opt`
+    WHERE creation_date >= '2020-01-01'
+      AND creation_date < '2021-01-01'
+      AND score > 10
+    LIMIT 100
+    ",4674852,10485760,1480,493,,after,68d92171dd0f6a9e90caec0d91b7ba01353df440b724c65e743cafbf29890ef7,5.9604644775390625e-05
+366c0329-85f5-4210-ab4c-d7c8424e7c30,2026-09-21 15:07:48.832000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+      id,
+      title,
+      score,
+      view_count,
+      creation_date,
+      tags
+    FROM `finops-observatory.finops.questions_opt`
+    WHERE creation_date >= '2020-01-01'
+      AND creation_date < '2021-01-01'
+    ORDER BY view_count DESC
+    LIMIT 100
+    ",229570851,229638144,9350,564,,after,8922ac19b8bcc18eccaaf97ac107eb404f07d013dddf71459565bc4e3738a853,0.0013053417205810547
+ab5a804a-3781-4f62-8f88-ddc6c1f4cf86,2026-09-21 15:07:50.616000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+      id,
+      title,
+      creation_date,
+      score,
+      view_count,
+      tags
+    FROM `finops-observatory.finops.questions_opt`
+    WHERE creation_date >= '2020-01-01'
+      AND creation_date < '2021-01-01'
+      AND tags LIKE '%python%'
+    LIMIT 100
+    ",2341830,10485760,424,976,,after,0cbff956e7d6e20f9a7a0075b24aa7f7678f082c5fc984d2baa49e7bd3ab591a,5.9604644775390625e-05
+06835e22-2668-4bac-8d51-d1d6d9d13569,2026-09-21 15:07:52.572000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+      EXTRACT(YEAR FROM creation_date) AS creation_year,
+      COUNT(*) AS question_count,
+      AVG(score) AS avg_score,
+      AVG(view_count) AS avg_views
+    FROM `finops-observatory.finops.questions_opt`
+    WHERE creation_date >= '2019-01-01'
+      AND creation_date < '2021-01-01'
+    GROUP BY creation_year
+    ORDER BY creation_year
+    LIMIT 10
+    ",87327072,88080384,23647,873,,after,6e2444be2adf3e6bfb84738699dfc2790ecc3c3443fc858dfaacdd6fb3a3425c,0.00050067901611328125
+5ff46dec-949c-4c65-a33d-e4b052c32225,2026-09-21 15:07:54.499000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+      tags,
+      COUNT(*) AS question_count,
+      AVG(score) AS avg_score,
+      AVG(view_count) AS avg_views
+    FROM `finops-observatory.finops.questions_opt`
+    WHERE creation_date >= '2020-01-01'
+      AND creation_date < '2021-01-01'
+    GROUP BY tags
+    ORDER BY question_count DESC
+    LIMIT 100
+    ",99381326,99614720,35255,768,,after,64f836a0193b87b313e68499a3c8f921e53fe81c518b16f5b01f2efa77ef806f,0.00056624412536621094
+a3621cba-82bd-4f82-a986-01fd414fb4a3,2026-09-21 15:07:56.596000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+      id,
+      title,
+      creation_date,
+      score,
+      view_count,
+      tags
+    FROM `finops-observatory.finops.questions_opt`
+    WHERE creation_date >= '2020-01-01'
+      AND creation_date < '2021-01-01'
+    LIMIT 100
+    ",554684,10485760,175,590,,after,b84e0af67f0e7381a2551e194d734161e049355d7c96be4939fbe5f839c11156,5.9604644775390625e-05
+408b3e91-548b-42e0-b2ce-76b5bb271416,2026-09-21 15:07:58.332000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+      id,
+      title,
+      creation_date,
+      score,
+      view_count,
+      tags
+    FROM `finops-observatory.finops.questions_opt`
+    WHERE creation_date >= '2020-01-01'
+      AND creation_date < '2021-01-01'
+    LIMIT 500
+    ",2418581,10485760,171,644,,after,b84e0af67f0e7381a2551e194d734161e049355d7c96be4939fbe5f839c11156,5.9604644775390625e-05
+8faa9df9-12c7-447e-a96b-995e60efbe11,2026-09-21 15:08:00.328000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+      tags,
+      COUNT(*) AS question_count
+    FROM `finops-observatory.finops.questions_opt`
+    WHERE creation_date >= '2020-01-01'
+      AND creation_date < '2021-01-01'
+    GROUP BY tags
+    ORDER BY question_count DESC
+    LIMIT 100
+    ",69434206,70254592,16733,832,,after,7d88bf4698b37c1018983f2848eaee3807277de3e969ec83b79b388436a3ec6b,0.00039935111999511719
+8a2ab2b0-7cfe-43c3-b8fd-388f185f35d5,2026-09-21 15:08:02.523000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+      id,
+      title,
+      creation_date,
+      score,
+      view_count,
+      tags
+    FROM `finops-observatory.finops.questions_opt`
+    WHERE creation_date >= '2020-01-01'
+      AND creation_date < '2021-01-01'
+      AND score > 10
+    LIMIT 100
+    ",1964793,10485760,513,589,,after,68d92171dd0f6a9e90caec0d91b7ba01353df440b724c65e743cafbf29890ef7,5.9604644775390625e-05
+acf4dac9-d8ff-40a8-9ddc-e546e2a42c78,2026-09-21 15:08:04.124000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+      id,
+      title,
+      score,
+      view_count,
+      creation_date,
+      tags
+    FROM `finops-observatory.finops.questions_opt`
+    WHERE creation_date >= '2020-01-01'
+      AND creation_date < '2021-01-01'
+    ORDER BY view_count DESC
+    LIMIT 100
+    ",229570851,229638144,8616,767,,after,8922ac19b8bcc18eccaaf97ac107eb404f07d013dddf71459565bc4e3738a853,0.0013053417205810547
+757d5ed2-6e73-4333-8a3e-59eacf0e9a48,2026-09-21 15:08:06.267000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+      id,
+      title,
+      creation_date,
+      score,
+      view_count,
+      tags
+    FROM `finops-observatory.finops.questions_opt`
+    WHERE creation_date >= '2020-01-01'
+      AND creation_date < '2021-01-01'
+      AND tags LIKE '%python%'
+    LIMIT 100
+    ",386492,10485760,118,586,,after,0cbff956e7d6e20f9a7a0075b24aa7f7678f082c5fc984d2baa49e7bd3ab591a,5.9604644775390625e-05
+fefb728e-c0cc-4575-9851-42a10c0223a0,2026-09-21 15:08:08.013000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+      EXTRACT(YEAR FROM creation_date) AS creation_year,
+      COUNT(*) AS question_count,
+      AVG(score) AS avg_score,
+      AVG(view_count) AS avg_views
+    FROM `finops-observatory.finops.questions_opt`
+    WHERE creation_date >= '2019-01-01'
+      AND creation_date < '2021-01-01'
+    GROUP BY creation_year
+    ORDER BY creation_year
+    LIMIT 10
+    ",87327072,88080384,22926,999,,after,6e2444be2adf3e6bfb84738699dfc2790ecc3c3443fc858dfaacdd6fb3a3425c,0.00050067901611328125
+e9deb282-bfba-4277-94a4-7fcf70278c54,2026-09-21 15:08:09.946000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+      tags,
+      COUNT(*) AS question_count,
+      AVG(score) AS avg_score,
+      AVG(view_count) AS avg_views
+    FROM `finops-observatory.finops.questions_opt`
+    WHERE creation_date >= '2020-01-01'
+      AND creation_date < '2021-01-01'
+    GROUP BY tags
+    ORDER BY question_count DESC
+    LIMIT 100
+    ",99381326,99614720,22220,708,,after,64f836a0193b87b313e68499a3c8f921e53fe81c518b16f5b01f2efa77ef806f,0.00056624412536621094
+928f8b81-b636-4a7f-8eec-8ca212b98ac2,2026-09-21 15:08:11.695000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+      id,
+      title,
+      creation_date,
+      score,
+      view_count,
+      tags
+    FROM `finops-observatory.finops.questions_opt`
+    WHERE creation_date >= '2020-01-01'
+      AND creation_date < '2021-01-01'
+    LIMIT 100
+    ",13988764,14680064,685,458,,after,b84e0af67f0e7381a2551e194d734161e049355d7c96be4939fbe5f839c11156,8.3446502685546875e-05
+0a4b9b8f-0495-445e-b959-6b6082a03618,2026-09-21 15:08:13.189000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+      id,
+      title,
+      creation_date,
+      score,
+      view_count,
+      tags
+    FROM `finops-observatory.finops.questions_opt`
+    WHERE creation_date >= '2020-01-01'
+      AND creation_date < '2021-01-01'
+    LIMIT 500
+    ",22008176,22020096,801,541,,after,b84e0af67f0e7381a2551e194d734161e049355d7c96be4939fbe5f839c11156,0.00012516975402832031
+01c79985-5408-4315-96b4-7c9f0a58564e,2026-09-21 15:08:15.571000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+      tags,
+      COUNT(*) AS question_count
+    FROM `finops-observatory.finops.questions_opt`
+    WHERE creation_date >= '2020-01-01'
+      AND creation_date < '2021-01-01'
+    GROUP BY tags
+    ORDER BY question_count DESC
+    LIMIT 100
+    ",69434206,70254592,15008,739,,after,7d88bf4698b37c1018983f2848eaee3807277de3e969ec83b79b388436a3ec6b,0.00039935111999511719
+b873582c-ef20-4628-b4c4-f501f057d063,2026-09-21 15:08:17.358000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+      id,
+      title,
+      creation_date,
+      score,
+      view_count,
+      tags
+    FROM `finops-observatory.finops.questions_opt`
+    WHERE creation_date >= '2020-01-01'
+      AND creation_date < '2021-01-01'
+      AND score > 10
+    LIMIT 100
+    ",2115876,10485760,211,630,,after,68d92171dd0f6a9e90caec0d91b7ba01353df440b724c65e743cafbf29890ef7,5.9604644775390625e-05
+696fad87-26ee-4041-97ea-553228680a1b,2026-09-21 15:08:18.944000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+      id,
+      title,
+      score,
+      view_count,
+      creation_date,
+      tags
+    FROM `finops-observatory.finops.questions_opt`
+    WHERE creation_date >= '2020-01-01'
+      AND creation_date < '2021-01-01'
+    ORDER BY view_count DESC
+    LIMIT 100
+    ",229570851,229638144,8271,685,,after,8922ac19b8bcc18eccaaf97ac107eb404f07d013dddf71459565bc4e3738a853,0.0013053417205810547
+3f827c8d-b217-4eee-b6b5-4cf859642deb,2026-09-21 15:08:20.693000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+      id,
+      title,
+      creation_date,
+      score,
+      view_count,
+      tags
+    FROM `finops-observatory.finops.questions_opt`
+    WHERE creation_date >= '2020-01-01'
+      AND creation_date < '2021-01-01'
+      AND tags LIKE '%python%'
+    LIMIT 100
+    ",642174,10485760,91,423,,after,0cbff956e7d6e20f9a7a0075b24aa7f7678f082c5fc984d2baa49e7bd3ab591a,5.9604644775390625e-05
+d343a476-c60a-488a-8e8d-a5fed4a9c39b,2026-09-21 15:08:22.094000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+      EXTRACT(YEAR FROM creation_date) AS creation_year,
+      COUNT(*) AS question_count,
+      AVG(score) AS avg_score,
+      AVG(view_count) AS avg_views
+    FROM `finops-observatory.finops.questions_opt`
+    WHERE creation_date >= '2019-01-01'
+      AND creation_date < '2021-01-01'
+    GROUP BY creation_year
+    ORDER BY creation_year
+    LIMIT 10
+    ",87327072,88080384,28364,1045,,after,6e2444be2adf3e6bfb84738699dfc2790ecc3c3443fc858dfaacdd6fb3a3425c,0.00050067901611328125
+89f07570-5e57-47e3-a779-0d3e7046034c,2026-09-21 15:08:24.157000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+      tags,
+      COUNT(*) AS question_count,
+      AVG(score) AS avg_score,
+      AVG(view_count) AS avg_views
+    FROM `finops-observatory.finops.questions_opt`
+    WHERE creation_date >= '2020-01-01'
+      AND creation_date < '2021-01-01'
+    GROUP BY tags
+    ORDER BY question_count DESC
+    LIMIT 100
+    ",99381326,99614720,36384,1226,,after,64f836a0193b87b313e68499a3c8f921e53fe81c518b16f5b01f2efa77ef806f,0.00056624412536621094
+job_Z4zV-QeHWqj21VO2xRdCtrII4Tfq,2026-09-21 15:09:32.226000 UTC,2026-09-21,SELECT,false,"SELECT
+  scenario,
+  COUNT(*) AS jobs
+FROM `finops-observatory.finops.v_jobs`
+WHERE scenario IN ('before', 'after')
+GROUP BY scenario
+ORDER BY scenario;",0,0,3328,3893,,,762463dcc238ec62da0cc5a739a3683b6e0acf30fb29d734e51df4dc62099450,0.0
+job_YPoi0bO_izZLGHJtOJvH92LlA3Oh,2026-09-21 15:10:16.894000 UTC,2026-09-21,SELECT,false,"SELECT
+  scenario,
+  COUNT(*) AS queries,
+  ROUND(SUM(total_bytes_billed) / POW(1024, 3), 2) AS gb_billed,
+  ROUND(SUM(est_cost_usd), 4) AS est_cost_usd,
+  ROUND(AVG(runtime_ms)) AS avg_ms
+FROM `finops-observatory.finops.v_jobs`
+WHERE scenario IN ('before', 'after')
+GROUP BY scenario;",0,0,1611,2299,,,47cb02e725129912928fc57a9986a21e1bea4438fed254586a0dd4e8e18e794f,0.0
+30803030-7b49-4e17-bca4-e7c6dfe0fb18,2026-09-21 15:27:08.285000 UTC,2026-09-21,SELECT,false,"
+    SELECT
+      query_hash,
+      query,
+      times_run,
+      hash_total_bytes,
+      total_bytes_billed,
+      select_star,
+      full_scan_no_filter,
+      orderby_no_limit,
+      function_on_filter_col
+    FROM `finops-observatory.finops.v_antipatterns`
+    WHERE scenario = 'before'
+      AND query_hash IS NOT NULL
+    ",100891,20971520,17242,938,,,c7e2f968c64a5ec8057f96ce8f19ddc73a280df75b50fd7402c36a708cd4f4a5,0.00011920928955078125
+job_NB7ql-uSA6UttXv-mSYFG_cUGZ38,2026-09-21 16:37:21.719000 UTC,2026-09-21,SELECT,false,"SELECT clmn0_, clmn1_, clmn2_, clmn3_ FROM (
+SELECT t0.`error_reason` AS clmn0_, t0.`runtime_ms` AS clmn1_, t0.`total_bytes_billed` AS clmn2_, t0.`total_slot_ms` AS clmn3_ FROM `finops-observatory.finops.v_antipatterns` AS t0
+) GROUP BY clmn0_, clmn1_, clmn2_, clmn3_ LIMIT 100; ",110014,20971520,231,797,,,e88fcd80ccaadeeef0da6d73cc50c13ce55e83cdef1c3b1f717d787eb7da8e18,0.00011920928955078125
+job_zH0c_LbvDyRsCDCFw_-O8I82x7Qv,2026-09-21 16:37:21.725000 UTC,2026-09-21,SELECT,false,"SELECT clmn0_, clmn1_, clmn2_, clmn3_ FROM (
+SELECT t0.`est_cost_usd` AS clmn0_, t0.`query_hash` AS clmn1_, t0.`scenario` AS clmn2_, t0.`select_star` AS clmn3_ FROM `finops-observatory.finops.v_antipatterns` AS t0
+) GROUP BY clmn0_, clmn1_, clmn2_, clmn3_ LIMIT 100; ",102232,20971520,187,686,,,0585dc06c3c1437ec030ad840fcc8793e3c4df19da71a76873d16f7e1d88cc9b,0.00011920928955078125
+job_6aHoO8eRiNDBnimLN8bXBjkqieO4,2026-09-21 16:37:21.731000 UTC,2026-09-21,SELECT,false,"SELECT clmn0_, clmn1_, clmn2_, clmn3_ FROM (
+SELECT t0.`cache_hit` AS clmn0_, t0.`query` AS clmn1_, t0.`statement_type` AS clmn2_, t0.`total_bytes_processed` AS clmn3_ FROM `finops-observatory.finops.v_antipatterns` AS t0
+) GROUP BY clmn0_, clmn1_, clmn2_, clmn3_ LIMIT 100; ",99775,20971520,284,758,,,21e9a56bb50b23a0398a321fb96062ea76e898b1b3fc5b48bbb1cd47da07ce52,0.00011920928955078125
+job_3zlCvBAi7vj6lS-TJ7wBsDnToh2D,2026-09-21 16:37:21.731000 UTC,2026-09-21,SELECT,false,"SELECT clmn0_ FROM (
+SELECT t0.`hash_total_bytes` AS clmn0_ FROM `finops-observatory.finops.v_antipatterns` AS t0
+) GROUP BY clmn0_ LIMIT 100; ",102232,20971520,4291,1453,,,d9138ecc66282b75908dcbeb1751ad6beafc6cd0744047a35bebb2461123c1a7,0.00011920928955078125
+job__w3YWb-yD5ty69XQtvAgW1vSDt-A,2026-09-21 16:37:21.748000 UTC,2026-09-21,SELECT,false,"SELECT clmn0_, clmn1_, clmn2_, clmn3_ FROM (
+SELECT t0.`full_scan_no_filter` AS clmn0_, t0.`function_on_filter_col` AS clmn1_, t0.`orderby_no_limit` AS clmn2_, t0.`times_run` AS clmn3_ FROM `finops-observatory.finops.v_antipatterns` AS t0
+) GROUP BY clmn0_, clmn1_, clmn2_, clmn3_ LIMIT 100; ",102232,20971520,4159,1044,,,11c23e81d0819e6372d13173a1680b389f633e92586f04ff1fd4da7c54a8cfa5,0.00011920928955078125
+job_3QULpDefovymVPDqo5HfQNSX6ab-,2026-09-21 16:37:21.830000 UTC,2026-09-21,SELECT,false,"SELECT clmn0_, clmn1_, clmn2_, clmn3_ FROM (
+SELECT t0.`creation_time` AS clmn0_, t0.`job_id` AS clmn1_, t0.`run_date` AS clmn2_, t0.`user_email` AS clmn3_ FROM `finops-observatory.finops.v_antipatterns` AS t0
+) GROUP BY clmn0_, clmn1_, clmn2_, clmn3_ LIMIT 100; ",105657,20971520,318,823,,,93164e7a863011daed4ba9e2279f0f0cc710c9a153ff641dbfef5aa9d4be05a1,0.00011920928955078125
+job_76bq8xkCBPc9MH5uPXdQHlXAiDc2,2026-09-21 16:41:44.324000 UTC,2026-09-21,SELECT,false,"SELECT clmn0_, clmn1_, clmn2_, clmn3_ FROM (
+SELECT t0.`cache_hit` AS clmn0_, t0.`query` AS clmn1_, t0.`statement_type` AS clmn2_, t0.`total_bytes_processed` AS clmn3_ FROM `finops-observatory.finops.v_jobs` AS t0
+) GROUP BY clmn0_, clmn1_, clmn2_, clmn3_ LIMIT 100; ",99579,20971520,4083,2173,,,5dc78029d37b29146edcd73426bc166744656529cdb4b647875aa6cc64c04905,0.00011920928955078125
+job_tu6MxBNPPr50BXkqlCa8B-TW0dXT,2026-09-21 16:41:44.325000 UTC,2026-09-21,SELECT,false,"SELECT clmn0_, clmn1_, clmn2_ FROM (
+SELECT t0.`est_cost_usd` AS clmn0_, t0.`query_hash` AS clmn1_, t0.`scenario` AS clmn2_ FROM `finops-observatory.finops.v_jobs` AS t0
+) GROUP BY clmn0_, clmn1_, clmn2_ LIMIT 100; ",102036,20971520,2913,1608,,,d27fd630735177deebe99c37856600a617f7be5eea24da8ae1b3810b2294f016,0.00011920928955078125
+job_ML9ANmcXIwd7Bbtp1LRj9bV4RwIN,2026-09-21 16:41:44.333000 UTC,2026-09-21,SELECT,false,"SELECT clmn0_, clmn1_, clmn2_, clmn3_ FROM (
+SELECT t0.`creation_time` AS clmn0_, t0.`job_id` AS clmn1_, t0.`run_date` AS clmn2_, t0.`user_email` AS clmn3_ FROM `finops-observatory.finops.v_jobs` AS t0
+) GROUP BY clmn0_, clmn1_, clmn2_, clmn3_ LIMIT 100; ",105461,20971520,3858,1864,,,8711fb4df69f604b688fa238c5b5f2a9e45661fcfbe88a98f53cacac9b351c87,0.00011920928955078125
+job_8EUBbJh7NEbB8TYzsX4nKBRfN4nM,2026-09-21 16:41:44.334000 UTC,2026-09-21,SELECT,false,"SELECT clmn0_, clmn1_, clmn2_, clmn3_ FROM (
+SELECT t0.`error_reason` AS clmn0_, t0.`runtime_ms` AS clmn1_, t0.`total_bytes_billed` AS clmn2_, t0.`total_slot_ms` AS clmn3_ FROM `finops-observatory.finops.v_jobs` AS t0
+) GROUP BY clmn0_, clmn1_, clmn2_, clmn3_ LIMIT 100; ",110014,20971520,2224,1638,,,4941912486da89cfb15ac4c3beff931ae061cac2679496a81d2e748b2c977f40,0.00011920928955078125
+job_jBlqYW-yeQ0DzfhgZ24e7uQbOK1p,2026-09-21 16:42:14.127000 UTC,2026-09-21,SELECT,false,"SELECT COUNT(1) AS `t0_qt_f1s65oan7d` FROM (
+SELECT t0.`run_date` AS clmn0_ FROM `finops-observatory.finops.v_jobs` AS t0
+) WHERE (clmn0_ >= DATE '2026-08-22' AND clmn0_ <= DATE '2026-09-20') LIMIT 2000001;",0,0,2135,1453,,,4a1b1b2c65e9337ad57ec108432e215d09264eac6fb4e5c424928b717c90fd2e,0.0
+job_RvklBEI-oSEz_cnUFSw25vRLcq9f,2026-09-21 16:42:14.130000 UTC,2026-09-21,SELECT,false,"SELECT COUNT(1) AS `t0_qt_f1s65oan7d`, clmn0_ FROM (
+SELECT t0.`run_date` AS clmn0_ FROM `finops-observatory.finops.v_jobs` AS t0
+) WHERE (clmn0_ >= DATE '2026-08-22' AND clmn0_ <= DATE '2026-09-20') GROUP BY clmn0_ LIMIT 2000001;",0,0,2648,1651,,,47b849d038f521d7816d7662974f0c68f8621b5576da670361fd3414c5119fb5,0.0
+job_M4Wy1vc4K-HJhBVs-i5kM613KEhF,2026-09-21 16:42:21.850000 UTC,2026-09-21,SELECT,false,"SELECT SUM(clmn0_) AS `t0_qt_f1s65oan7d`, clmn1_ FROM (
+SELECT t0.`est_cost_usd` AS clmn0_, t0.`run_date` AS clmn1_ FROM `finops-observatory.finops.v_jobs` AS t0
+) WHERE (clmn1_ >= DATE '2026-08-22' AND clmn1_ <= DATE '2026-09-20') GROUP BY clmn1_ LIMIT 2000001;",0,0,2281,1388,,,ced7887e19e1330148eb9ecfe892f7d1168915a42d04801cd8b649c7cd221167,0.0
+job_M4_RO9UYfDRVhM5rpYdXDlCbxnjy,2026-09-21 16:42:21.857000 UTC,2026-09-21,SELECT,false,"SELECT SUM(clmn0_) AS `t0_qt_f1s65oan7d` FROM (
+SELECT t0.`est_cost_usd` AS clmn0_, t0.`run_date` AS clmn1_ FROM `finops-observatory.finops.v_jobs` AS t0
+) WHERE (clmn1_ >= DATE '2026-08-22' AND clmn1_ <= DATE '2026-09-20') LIMIT 2000001;",0,0,4318,2513,,,4a601237225083f4f450d5d4dd2340eb23142012688e75b3a3b1ea8a8d01284c,0.0
+job_C5rbAGjWaJINZZ8R5P9SVtenRnxa,2026-09-21 16:42:38.995000 UTC,2026-09-21,SELECT,false,"SELECT SUM(clmn0_) AS `t0_qt_f1s65oan7d` FROM (
+SELECT t0.`est_cost_usd` AS clmn0_ FROM `finops-observatory.finops.v_jobs` AS t0
+) LIMIT 2000001;",97242,20971520,3997,1739,,,193b66a341ccefea03a90027130c236cd8ab39fcb6e129b46126369ed3130970,0.00011920928955078125
+job_WHPidpfMFTEzgBHMQXilrHbLsJom,2026-09-21 16:42:38.998000 UTC,2026-09-21,SELECT,false,"SELECT SUM(clmn0_) AS `t0_qt_f1s65oan7d`, clmn1_ FROM (
+SELECT t0.`est_cost_usd` AS clmn0_, t0.`run_date` AS clmn1_ FROM `finops-observatory.finops.v_jobs` AS t0
+) GROUP BY clmn1_ LIMIT 2000001;",97242,20971520,3502,1848,,,597d535929986a2c21f9e2633e656d8567d27daf88d58af9b164a21c46271c5c,0.00011920928955078125
+job_KUY7Vd5_gya1xVkIfvv0tG0HdGkh,2026-09-21 16:43:35.196000 UTC,2026-09-21,SELECT,false,"SELECT SUM(clmn0_) AS `t0_qt_f1s65oan7d`, clmn1_ FROM (
+SELECT t0.`est_cost_usd` AS clmn0_, t0.`run_date` AS clmn1_ FROM `finops-observatory.finops.v_jobs` AS t0
+) GROUP BY clmn1_ LIMIT 2000001;",97242,20971520,3572,1781,,,597d535929986a2c21f9e2633e656d8567d27daf88d58af9b164a21c46271c5c,0.00011920928955078125
+job_Msete4DjYmO_SgZL6UCNEaw3sCuJ,2026-09-21 16:43:35.197000 UTC,2026-09-21,SELECT,false,"SELECT SUM(clmn0_) AS `t0_qt_f1s65oan7d` FROM (
+SELECT t0.`est_cost_usd` AS clmn0_ FROM `finops-observatory.finops.v_jobs` AS t0
+) LIMIT 2000001;",97242,20971520,6324,1825,,,193b66a341ccefea03a90027130c236cd8ab39fcb6e129b46126369ed3130970,0.00011920928955078125
+job_RvOl4BEChHEjWjTKccEz-lsQlMia,2026-09-21 16:44:16.863000 UTC,2026-09-21,SELECT,false,"SELECT SUM(clmn1_) AS `t0_qt_psc96qan7d`, clmn0_ FROM (
+SELECT t0.`run_date` AS clmn0_, t0.`total_bytes_processed` AS clmn1_ FROM `finops-observatory.finops.v_jobs` AS t0
+) GROUP BY clmn0_ LIMIT 2000001;",97242,20971520,2524,1789,,,67234bdb33cebffb11a86a1629e94d7dd0f5aa2d1d15d62e8f90519341577bf8,0.00011920928955078125
+job_dIZXmgrc8FytO67g9DW0iGYmcj1y,2026-09-21 16:44:16.910000 UTC,2026-09-21,SELECT,false,"SELECT SUM(clmn0_) AS `t0_qt_psc96qan7d` FROM (
+SELECT t0.`total_bytes_processed` AS clmn0_ FROM `finops-observatory.finops.v_jobs` AS t0
+) LIMIT 2000001;",97242,20971520,4345,2185,,,9c0b0a9834ba71f27fbaa1c0d69e5230130d99c90dcb8498092c4a79e0a6463d,0.00011920928955078125
+job_la1se0_GaIRLyKHlVLAeMsK-Ezx8,2026-09-21 16:45:25.367000 UTC,2026-09-21,SELECT,false,"SELECT SUM(clmn0_) AS `t0_qt_f1s65oan7d`, clmn1_ FROM (
+SELECT t0.`est_cost_usd` AS clmn0_, t0.`run_date` AS clmn1_ FROM `finops-observatory.finops.v_jobs` AS t0
+) GROUP BY clmn1_ LIMIT 2000001;",97242,20971520,2917,1807,,,597d535929986a2c21f9e2633e656d8567d27daf88d58af9b164a21c46271c5c,0.00011920928955078125
+job_KBmggDfCOA5uABG9nrhAdUZDESUC,2026-09-21 16:45:25.368000 UTC,2026-09-21,SELECT,false,"SELECT SUM(clmn1_) AS `t0_qt_psc96qan7d`, clmn0_ FROM (
+SELECT t0.`run_date` AS clmn0_, t0.`total_bytes_processed` AS clmn1_ FROM `finops-observatory.finops.v_jobs` AS t0
+) GROUP BY clmn0_ LIMIT 2000001;",97242,20971520,1823,1531,,,67234bdb33cebffb11a86a1629e94d7dd0f5aa2d1d15d62e8f90519341577bf8,0.00011920928955078125
+job__cgcivKqKdblO29OfL-6FNYNS4vi,2026-09-21 16:45:25.370000 UTC,2026-09-21,SELECT,false,"SELECT SUM(clmn0_) AS `t0_qt_psc96qan7d` FROM (
+SELECT t0.`total_bytes_processed` AS clmn0_ FROM `finops-observatory.finops.v_jobs` AS t0
+) LIMIT 2000001;",97242,20971520,2772,1884,,,9c0b0a9834ba71f27fbaa1c0d69e5230130d99c90dcb8498092c4a79e0a6463d,0.00011920928955078125
+job_Y0nPJWVv3F0XSUHalvZgMYztRrH7,2026-09-21 16:45:25.661000 UTC,2026-09-21,SELECT,false,"SELECT SUM(clmn0_) AS `t0_qt_f1s65oan7d` FROM (
+SELECT t0.`est_cost_usd` AS clmn0_ FROM `finops-observatory.finops.v_jobs` AS t0
+) LIMIT 2000001;",97242,20971520,2396,1675,,,193b66a341ccefea03a90027130c236cd8ab39fcb6e129b46126369ed3130970,0.00011920928955078125
+job_dfscwPgR76rhA3yiyMYqGhpOF83z,2026-09-21 16:45:56.212000 UTC,2026-09-21,SELECT,false,"SELECT SUM(SAFE_DIVIDE(clmn1_, POWER(1024, 3))) AS `t0_qt_psc96qan7d`, clmn0_ FROM (
+SELECT t0.`run_date` AS clmn0_, t0.`total_bytes_billed` AS clmn1_ FROM `finops-observatory.finops.v_jobs` AS t0
+) GROUP BY clmn0_ LIMIT 2000001;",97242,20971520,2261,2003,,,ec943d9733ed57aefb6b432f12ff8df7b22a24ed4a9f46825d81ce623c3bade5,0.00011920928955078125
+job_YUBNV5bAr5Hl-n7q_F4W3BqBvpD7,2026-09-21 16:45:56.215000 UTC,2026-09-21,SELECT,false,"SELECT SUM(SAFE_DIVIDE(clmn0_, POWER(1024, 3))) AS `t0_qt_psc96qan7d` FROM (
+SELECT t0.`total_bytes_billed` AS clmn0_ FROM `finops-observatory.finops.v_jobs` AS t0
+) LIMIT 2000001;",97242,20971520,4400,1943,,,a13312b619360f785fe82405f849a90d3c9217ca2f3f943c9d38ae4e39efdb0c,0.00011920928955078125
+job_sZROkzX8wTB7p8eBPzdxEq0EQAgZ,2026-09-21 16:48:00.697000 UTC,2026-09-21,SELECT,false,"SELECT SUM(clmn0_) AS `t0_qt_kuj6vuan7d` FROM (
+SELECT t0.`total_bytes_billed` AS clmn0_ FROM `finops-observatory.finops.v_jobs` AS t0
+) LIMIT 2000001;",97242,20971520,5037,1570,,,b0254a549639bf2e60cefae3d50d01f9913bee5b9c05dcdaa9b81a6ed2f312df,0.00011920928955078125
+job_oHSTv-Q_MF9hNyYH4yF7a9jzNl-h,2026-09-21 16:48:00.702000 UTC,2026-09-21,SELECT,false,"SELECT SUM(clmn1_) AS `t0_qt_kuj6vuan7d`, clmn0_ FROM (
+SELECT t0.`run_date` AS clmn0_, t0.`total_bytes_billed` AS clmn1_ FROM `finops-observatory.finops.v_jobs` AS t0
+) GROUP BY clmn0_ LIMIT 2000001;",97242,20971520,3514,1768,,,dbdf5f197314fd398fe9ed8d2c86886a97d185ebcf03ff0de92f6108e99a78d3,0.00011920928955078125
+job_7LrEK88eYFxaYZVMEQtA2Z1Ma2mG,2026-09-21 16:48:02.341000 UTC,2026-09-21,SELECT,false,"SELECT SUM(clmn0_) AS `t0_qt_f1s65oan7d` FROM (
+SELECT t0.`est_cost_usd` AS clmn0_ FROM `finops-observatory.finops.v_jobs` AS t0
+) LIMIT 2000001;",97242,20971520,2982,1696,,,193b66a341ccefea03a90027130c236cd8ab39fcb6e129b46126369ed3130970,0.00011920928955078125
+job_11KbCRomNksf5NKyxw_2vWR7ZcWl,2026-09-21 16:48:02.354000 UTC,2026-09-21,SELECT,false,"SELECT SUM(SAFE_DIVIDE(clmn0_, POWER(1024, 3))) AS `t0_qt_psc96qan7d` FROM (
+SELECT t0.`total_bytes_billed` AS clmn0_ FROM `finops-observatory.finops.v_jobs` AS t0
+) LIMIT 2000001;",97242,20971520,3158,2197,,,a13312b619360f785fe82405f849a90d3c9217ca2f3f943c9d38ae4e39efdb0c,0.00011920928955078125
+job_udXg6G-IWt3qc9KfeVDVEapxPmK0,2026-09-21 16:48:02.363000 UTC,2026-09-21,SELECT,false,"SELECT SUM(SAFE_DIVIDE(clmn1_, POWER(1024, 3))) AS `t0_qt_psc96qan7d`, clmn0_ FROM (
+SELECT t0.`run_date` AS clmn0_, t0.`total_bytes_billed` AS clmn1_ FROM `finops-observatory.finops.v_jobs` AS t0
+) GROUP BY clmn0_ LIMIT 2000001;",97242,20971520,2711,1599,,,ec943d9733ed57aefb6b432f12ff8df7b22a24ed4a9f46825d81ce623c3bade5,0.00011920928955078125
+job_KKtO1NlMKLG_eMCYWmnfGmvKZdUl,2026-09-21 16:48:02.368000 UTC,2026-09-21,SELECT,false,"SELECT SUM(clmn0_) AS `t0_qt_f1s65oan7d`, clmn1_ FROM (
+SELECT t0.`est_cost_usd` AS clmn0_, t0.`run_date` AS clmn1_ FROM `finops-observatory.finops.v_jobs` AS t0
+) GROUP BY clmn1_ LIMIT 2000001;",97242,20971520,2309,1604,,,597d535929986a2c21f9e2633e656d8567d27daf88d58af9b164a21c46271c5c,0.00011920928955078125
+job_4U_q7ZMTb2w_IgLixPb_Bmsv67Pa,2026-09-21 16:48:33.914000 UTC,2026-09-21,SELECT,false,"SELECT SUM(clmn1_) AS `t0_qt_kuj6vuan7d` FROM (
+SELECT CASE WHEN (SAFE_CAST(clmn0_ AS BOOL) = true) THEN 1 ELSE 0 END AS clmn1_ FROM (
+SELECT t0.`cache_hit` AS clmn0_ FROM `finops-observatory.finops.v_jobs` AS t0
+)
+) LIMIT 2000001;",96293,20971520,1698,1832,,,899f42266857551f408b8da37e8e4300ce8d419cdb7451a5e2fba28581b1b529,0.00011920928955078125
+job_m1quyUrGqR9BDSrEuGv-dsCTII-L,2026-09-21 16:48:33.936000 UTC,2026-09-21,SELECT,false,"SELECT SUM(clmn2_) AS `t0_qt_kuj6vuan7d`, clmn1_ FROM (
+SELECT CASE WHEN (SAFE_CAST(clmn0_ AS BOOL) = true) THEN 1 ELSE 0 END AS clmn2_, clmn1_ FROM (
+SELECT t0.`cache_hit` AS clmn0_, t0.`run_date` AS clmn1_ FROM `finops-observatory.finops.v_jobs` AS t0
+)
+) GROUP BY clmn1_ LIMIT 2000001;",96293,20971520,3477,1839,,,51a78fbe99b45775f5061bd8eee0e286adc4fd62906865bd51c75a29425c590f,0.00011920928955078125
+job_MINQDRDVfsX3JwUO2YwHxIxVFYqU,2026-09-21 16:49:17.641000 UTC,2026-09-21,SELECT,false,"SELECT COUNT(clmn3_) AS `t0___LEGO_COUNT_qt_kuj6vuan7d`, SUM(clmn3_) AS `t0___LEGO_SUM_qt_kuj6vuan7d`, clmn1_ FROM (
+SELECT clmn2_ AS clmn3_, clmn1_ FROM (
+SELECT CASE WHEN (SAFE_CAST(clmn0_ AS BOOL) = true) THEN 1 ELSE 0 END AS clmn2_, clmn1_ FROM (
+SELECT t0.`cache_hit` AS clmn0_, t0.`run_date` AS clmn1_ FROM `finops-observatory.finops.v_jobs` AS t0
+)
+)
+) GROUP BY clmn1_ LIMIT 2000001;",96293,20971520,3567,1826,,,961e85d9ae805a73643474c58c008ca4a5a85e2e2b8a1910e6e72900bfc336b1,0.00011920928955078125
+job_1ke_lBZ_KdCAUQJNV5MN-tqnblQP,2026-09-21 16:49:17.644000 UTC,2026-09-21,SELECT,false,"SELECT COUNT(clmn2_) AS `t0___LEGO_COUNT_qt_kuj6vuan7d`, SUM(clmn2_) AS `t0___LEGO_SUM_qt_kuj6vuan7d` FROM (
+SELECT clmn1_ AS clmn2_ FROM (
+SELECT CASE WHEN (SAFE_CAST(clmn0_ AS BOOL) = true) THEN 1 ELSE 0 END AS clmn1_ FROM (
+SELECT t0.`cache_hit` AS clmn0_ FROM `finops-observatory.finops.v_jobs` AS t0
+)
+)
+) LIMIT 2000001;",96293,20971520,3550,1815,,,dfc1b8dfcc8be2ea3d4ffe18e6c86d97d702673c0e73a33d10ba5e397e2c0c7c,0.00011920928955078125
+job_V7qeb72G0goie4H69kTa6PfSnRRL,2026-09-21 16:50:10.655000 UTC,2026-09-21,SELECT,false,SELECT * FROM `finops-observatory.finops.v_jobs` LIMIT 1000,127556,20971520,3074,1733,,,ce4f297bddcf0de5daee45c83088d078562cde8906c1cb04fbec0d4931b49e25,0.00011920928955078125
+job_DBShRxLe5N2DaLX7rbogB1mx8Wx2,2026-09-21 16:51:37.011000 UTC,2026-09-21,SELECT,false,"SELECT SUM(clmn1_) AS `t0_qt_ocnogyan7d`, clmn0_ FROM (
+SELECT t0.`run_date` AS clmn0_, t0.`total_slot_ms` AS clmn1_ FROM `finops-observatory.finops.v_jobs` AS t0
+) GROUP BY clmn0_ LIMIT 2000001;",105498,20971520,3809,1641,,,103f8118b1b2bb773598e891ef7e878f53ad63d0cde99e78f9eda770af73d583,0.00011920928955078125
+job_EMiwtC3_6SgVxQmSgDxRAW-okMMX,2026-09-21 16:51:37.023000 UTC,2026-09-21,SELECT,false,"SELECT SUM(clmn0_) AS `t0_qt_ocnogyan7d` FROM (
+SELECT t0.`total_slot_ms` AS clmn0_ FROM `finops-observatory.finops.v_jobs` AS t0
+) LIMIT 2000001;",105498,20971520,2849,1716,,,9379c3afc99cd0929adbf4cee19d5fb1d8bfe36caa2054bd8177d5e9e8e91c12,0.00011920928955078125
+job_oMzupqcGq5jPXPdnAoDimZGzhMxI,2026-09-21 16:51:54.826000 UTC,2026-09-21,SELECT,false,"SELECT SUM(clmn2_) AS `t0_qt_ocnogyan7d` FROM (
+SELECT CASE WHEN NOT(clmn1_) THEN 1 ELSE 0 END AS clmn2_ FROM (
+SELECT (clmn0_ IS NULL) AS clmn1_ FROM (
+SELECT t0.`error_reason` AS clmn0_ FROM `finops-observatory.finops.v_jobs` AS t0
+)
+)
+) LIMIT 2000001;",96342,20971520,2976,1883,,,65764d3937ab0739690e2bc694f7c87fec39001f3f6a6de4553c64ae9f7459ae,0.00011920928955078125
+job_YU36nt3yutNNjLMUlCPfdrD9nwe3,2026-09-21 16:51:54.841000 UTC,2026-09-21,SELECT,false,"SELECT SUM(clmn3_) AS `t0_qt_ocnogyan7d`, clmn1_ FROM (
+SELECT CASE WHEN NOT(clmn2_) THEN 1 ELSE 0 END AS clmn3_, clmn1_ FROM (
+SELECT (clmn0_ IS NULL) AS clmn2_, clmn1_ FROM (
+SELECT t0.`error_reason` AS clmn0_, t0.`run_date` AS clmn1_ FROM `finops-observatory.finops.v_jobs` AS t0
+)
+)
+) GROUP BY clmn1_ LIMIT 2000001;",96342,20971520,3300,1607,,,8798b50e34e9469be8624935ea53137acf99f622753166e362e9fb62c83ea973,0.00011920928955078125
+job_5EAElqlKdHhykFZC7Oqd7bh_zqdY,2026-09-21 16:52:21.844000 UTC,2026-09-21,SELECT,false,"SELECT COUNT(clmn4_) AS `t0___LEGO_COUNT_qt_ocnogyan7d`, SUM(clmn4_) AS `t0___LEGO_SUM_qt_ocnogyan7d`, clmn1_ FROM (
+SELECT clmn3_ AS clmn4_, clmn1_ FROM (
+SELECT CASE WHEN NOT(clmn2_) THEN 1 ELSE 0 END AS clmn3_, clmn1_ FROM (
+SELECT (clmn0_ IS NULL) AS clmn2_, clmn1_ FROM (
+SELECT t0.`error_reason` AS clmn0_, t0.`run_date` AS clmn1_ FROM `finops-observatory.finops.v_jobs` AS t0
+)
+)
+)
+) GROUP BY clmn1_ LIMIT 2000001;",96342,20971520,4581,1865,,,3327c18c07b6c17a168a5761bdbc982482509813d1efc6dd9da69d3369213418,0.00011920928955078125
+job_8A-hgzNryfWFUGhDqKoe5XPbKa2g,2026-09-21 16:52:21.858000 UTC,2026-09-21,SELECT,false,"SELECT COUNT(clmn3_) AS `t0___LEGO_COUNT_qt_ocnogyan7d`, SUM(clmn3_) AS `t0___LEGO_SUM_qt_ocnogyan7d` FROM (
+SELECT clmn2_ AS clmn3_ FROM (
+SELECT CASE WHEN NOT(clmn1_) THEN 1 ELSE 0 END AS clmn2_ FROM (
+SELECT (clmn0_ IS NULL) AS clmn1_ FROM (
+SELECT t0.`error_reason` AS clmn0_ FROM `finops-observatory.finops.v_jobs` AS t0
+)
+)
+)
+) LIMIT 2000001;",96342,20971520,2525,1806,,,174ce94a2c8960ab4363c8234a3ee0c6f9226ee4f7fec6f36487263d46861cf4,0.00011920928955078125
+job_1fxOEeoIuPm2DADSZMg7KExUGfbc,2026-09-21 16:53:00.934000 UTC,2026-09-21,SELECT,false,"SELECT SUM(clmn1_) AS `t0_qt_yqysuzan7d`, clmn0_ FROM (
+SELECT t0.`run_date` AS clmn0_, t0.`total_bytes_processed` AS clmn1_ FROM `finops-observatory.finops.v_jobs` AS t0
+) GROUP BY clmn0_ ORDER BY clmn0_ ASC LIMIT 2000001;",97242,20971520,2008,1350,,,ea5cfcf619b69e68dc0d581ef088250258cbbe45458b1f49f42c58b6321e68b9,0.00011920928955078125
+job_c-dFLzPHzoDBssawUCW3GpbES39G,2026-09-21 16:53:34.854000 UTC,2026-09-21,SELECT,false,"SELECT SUM(SAFE_DIVIDE(clmn1_, POWER(1024, 3))) AS `t0_qt_yqysuzan7d`, clmn0_ FROM (
+SELECT t0.`run_date` AS clmn0_, t0.`total_bytes_billed` AS clmn1_ FROM `finops-observatory.finops.v_jobs` AS t0
+) GROUP BY clmn0_ ORDER BY clmn0_ ASC LIMIT 2000001;",97242,20971520,4949,2022,,,62820cadc354c0508906cf6c8659b48f8559d9731a78d9487b610d613675a508,0.00011920928955078125
+job_XF6zoX8ufIcQsoE_xpdUAxQB4MYf,2026-09-21 16:53:41.873000 UTC,2026-09-21,SELECT,false,"SELECT COUNT(clmn2_) AS `t0___LEGO_COUNT_qt_kuj6vuan7d`, SUM(clmn2_) AS `t0___LEGO_SUM_qt_kuj6vuan7d` FROM (
+SELECT clmn1_ AS clmn2_ FROM (
+SELECT CASE WHEN (SAFE_CAST(clmn0_ AS BOOL) = true) THEN 1 ELSE 0 END AS clmn1_ FROM (
+SELECT t0.`cache_hit` AS clmn0_ FROM `finops-observatory.finops.v_jobs` AS t0
+)
+)
+) LIMIT 2000001;",96293,20971520,4451,1657,,,dfc1b8dfcc8be2ea3d4ffe18e6c86d97d702673c0e73a33d10ba5e397e2c0c7c,0.00011920928955078125
+job_gUp3PzTZfAsyfOq8uhC4L5ZReMB2,2026-09-21 16:53:41.874000 UTC,2026-09-21,SELECT,false,"SELECT SUM(SAFE_DIVIDE(clmn1_, POWER(1024, 3))) AS `t0_qt_yqysuzan7d`, clmn0_ FROM (
+SELECT t0.`run_date` AS clmn0_, t0.`total_bytes_billed` AS clmn1_ FROM `finops-observatory.finops.v_jobs` AS t0
+) GROUP BY clmn0_ ORDER BY clmn0_ ASC LIMIT 2000001;",97242,20971520,4559,1728,,,62820cadc354c0508906cf6c8659b48f8559d9731a78d9487b610d613675a508,0.00011920928955078125
+job_9OysGfhhQaoooIIDAbeWlgHF2n2C,2026-09-21 16:53:41.874000 UTC,2026-09-21,SELECT,false,"SELECT COUNT(clmn4_) AS `t0___LEGO_COUNT_qt_ocnogyan7d`, SUM(clmn4_) AS `t0___LEGO_SUM_qt_ocnogyan7d`, clmn1_ FROM (
+SELECT clmn3_ AS clmn4_, clmn1_ FROM (
+SELECT CASE WHEN NOT(clmn2_) THEN 1 ELSE 0 END AS clmn3_, clmn1_ FROM (
+SELECT (clmn0_ IS NULL) AS clmn2_, clmn1_ FROM (
+SELECT t0.`error_reason` AS clmn0_, t0.`run_date` AS clmn1_ FROM `finops-observatory.finops.v_jobs` AS t0
+)
+)
+)
+) GROUP BY clmn1_ LIMIT 2000001;",96342,20971520,2456,1808,,,3327c18c07b6c17a168a5761bdbc982482509813d1efc6dd9da69d3369213418,0.00011920928955078125
+job_ubfZ55Xo5YDUiYLJ2vijDnFnjJBE,2026-09-21 16:53:41.875000 UTC,2026-09-21,SELECT,false,"SELECT COUNT(clmn3_) AS `t0___LEGO_COUNT_qt_ocnogyan7d`, SUM(clmn3_) AS `t0___LEGO_SUM_qt_ocnogyan7d` FROM (
+SELECT clmn2_ AS clmn3_ FROM (
+SELECT CASE WHEN NOT(clmn1_) THEN 1 ELSE 0 END AS clmn2_ FROM (
+SELECT (clmn0_ IS NULL) AS clmn1_ FROM (
+SELECT t0.`error_reason` AS clmn0_ FROM `finops-observatory.finops.v_jobs` AS t0
+)
+)
+)
+) LIMIT 2000001;",96342,20971520,4260,1751,,,174ce94a2c8960ab4363c8234a3ee0c6f9226ee4f7fec6f36487263d46861cf4,0.00011920928955078125
+job_WnpzlENa4m4wqeCXUuW1rK1JY6kt,2026-09-21 16:53:41.893000 UTC,2026-09-21,SELECT,false,"SELECT COUNT(clmn3_) AS `t0___LEGO_COUNT_qt_kuj6vuan7d`, SUM(clmn3_) AS `t0___LEGO_SUM_qt_kuj6vuan7d`, clmn1_ FROM (
+SELECT clmn2_ AS clmn3_, clmn1_ FROM (
+SELECT CASE WHEN (SAFE_CAST(clmn0_ AS BOOL) = true) THEN 1 ELSE 0 END AS clmn2_, clmn1_ FROM (
+SELECT t0.`cache_hit` AS clmn0_, t0.`run_date` AS clmn1_ FROM `finops-observatory.finops.v_jobs` AS t0
+)
+)
+) GROUP BY clmn1_ LIMIT 2000001;",96293,20971520,5197,1838,,,961e85d9ae805a73643474c58c008ca4a5a85e2e2b8a1910e6e72900bfc336b1,0.00011920928955078125

@@ -1,0 +1,38 @@
+Thrissur
+Balanced score: .583
+Commuter score: .552
+Healthcare count: 63
+Education count: 59
+Transit count: 7
+Observation:
+Thrissur scored strongly under both weighting profiles, with high healthcare (63) and education (59) accessibility counts. The relatively small change between the balanced and commuter scores suggests that the town performs well across multiple dimensions rather than depending primarily on transit access.
+
+
+Kochi / Ernakulam
+Balanced score: .184
+Commuter score: .171
+Healthcare count: 15
+Education count: 27
+Transit count: 2
+Observation:
+Kochi/Ernakulam recorded lower accessibility counts in this OSM-based model than some other major urban centres. This likely reflects the way the model measures amenities within 3 km of the chosen town centroid and the specific OpenStreetMap features included in the analysis rather than a complete representation of the city's infrastructure.
+
+
+Kozhikode
+Balanced score: .591
+Commuter score: .517
+Healthcare count: 49
+Education count: 94
+Transit count: 5
+Observation:
+Kozhikode showed particularly strong education accessibility (94) together with strong healthcare access (49). The score remained high across weighting profiles, indicating balanced access to services under the chosen methodology.
+
+
+Thiruvananthapuram
+Balanced score: .607
+Commuter score: .546
+Healthcare count: 65
+Education count: 70
+Transit count: 6
+Observation:
+Thiruvananthapuram achieved the highest of the four validation scores, supported by the largest healthcare count (65) and strong education accessibility (70). The results are broadly consistent with Thiruvananthapuram's role as a major administrative, educational, and healthcare centre in Kerala.

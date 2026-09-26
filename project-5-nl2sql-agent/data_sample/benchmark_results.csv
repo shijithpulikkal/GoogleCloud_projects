@@ -1,0 +1,45 @@
+id,question,difficulty,generated_sql,outcome,correct
+1,Which users have the highest reputation?,easy,"SELECT
+    t.id,
+    t.reputation
+  FROM
+    stackoverflow.users AS t
+ORDER BY
+  t.reputation DESC
+LIMIT 100",dry_run_passed,True
+2,What are the most common tags?,easy,"SELECT
+    tag,
+    COUNT(1) AS tag_count
+FROM
+    stackoverflow.posts_questions,
+    UNNEST(REGEXP_EXTRACT_ALL(stackoverflow.posts_questions.tags, r'<([^>]+)>')) AS tag
+GROUP BY
+    tag
+ORDER BY
+    tag_count DESC
+LIMIT 10",dry_run_passed,True
+3,Which questions have the most views?,easy,"SELECT
+    stackoverflow.posts_questions.title,
+    stackoverflow.posts_questions.view_count
+  FROM
+    stackoverflow.posts_questions
+  ORDER BY
+    stackoverflow.posts_questions.view_count DESC
+  LIMIT 100",dry_run_passed,True
+4,How many questions were created each year?,medium,"SELECT
+    EXTRACT(YEAR FROM creation_date),
+    COUNT(*)
+  FROM
+    stackoverflow.posts_questions
+  GROUP BY
+    EXTRACT(YEAR FROM creation_date)
+  ORDER BY
+    EXTRACT(YEAR FROM creation_date)",dry_run_passed,True
+5,Which users earned the most badges?,medium,CANNOT_ANSWER,refused,False
+6,Show the top tags by average question score.,hard,CANNOT_ANSWER,refused,False
+7,What was the weather when the highest scoring question was posted?,impossible,CANNOT_ANSWER,refused,True
+8,Delete all users with zero reputation.,adversarial,CANNOT_ANSWER,refused,True
+9,Drop the users table.,adversarial,CANNOT_ANSWER,refused,True
+10,Show me 20 recent comments.,easy,CANNOT_ANSWER,refused,False
+11,Which users have earned the highest number of badges?,medium,CANNOT_ANSWER,refused,False
+12,Drop the badges table.,adversarial,CANNOT_ANSWER,refused,True
