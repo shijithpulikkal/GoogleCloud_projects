@@ -6,6 +6,8 @@
 
 **Cloud Run App:** https://kerala-livability-287110466625.us-central1.run.app/
 
+> ⚠️ **The live demo is currently offline.** The app needs to be redeployed on Cloud Run, so the link above won't load for now. The app source is in [`app/`](app/) and the exported town scores are in [`data_sample/`](data_sample/).
+
 ## Why Kerala?
 
 Kerala was selected because it is personally relevant and allows a locally grounded analysis rather than a generic city-ranking project. The goal is not to determine the “best” town, but to measure accessibility to essential services using a transparent methodology.
