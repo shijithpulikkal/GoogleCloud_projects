@@ -82,11 +82,7 @@ Stack Overflow Public Dataset
                        +--> workload_good.py --> AFTER job metadata
 ```
 
-If the exported architecture image is included in the repository, it can be displayed here:
-
-```markdown
-![Architecture](docs/architecture.png)
-```
+![Architecture](Bigquery_FinOpsObservatory.png)
 
 ## Project Workflow
 
@@ -241,12 +237,17 @@ These numbers demonstrate the FinOps story of the project: build observability, 
 
 The repository preserves dashboard screenshots so the analysis remains visible even if the live dashboard becomes unavailable.
 
-```markdown
+### Overview
 ![Overview](docs/01_overview.png)
+
+### Anti-patterns
 ![Anti-patterns](docs/02_antipatterns.png)
+
+### Before vs After
 ![Before vs After](docs/03_before_after.png)
+
+### Billing Export
 ![Billing Export](docs/04_billing_export.png)
-```
 
 ## Repository Structure
 

@@ -105,11 +105,7 @@ pipeline/evaluate.py
 Threshold evaluation + precision/recall chart
 ```
 
-If `docs/architecture.png` is included in the repository, add the following directly to the README to display it:
-
-```markdown
-![Project architecture](docs/architecture.png)
-```
+![Project architecture](fraud_detection.png)
 
 ## Streaming Design Decisions
 
@@ -426,27 +422,29 @@ The Looker Studio report contains four pages.
 - lag distribution
 - explanation of the streaming deduplication bug and fix
 
-Add the public Looker Studio URL here after publishing the report:
-
-```text
-https://datastudio.google.com/reporting/d38d7b50-cd93-4e86-8cb2-3511fcebbe66
-```
+**Live dashboard:** [Real-Time Fraud Detection Observatory in Looker Studio](https://datastudio.google.com/reporting/d38d7b50-cd93-4e86-8cb2-3511fcebbe66)
 
 ## Dashboard Screenshots
 
-```markdown
+### Live Overview
 ![Live Overview](dashboard/01_live_overview.png)
+
+### Anomalies
 ![Anomalies](dashboard/02_anomalies.png)
+
+### Detection Performance
 ![Detection Performance](dashboard/03_detection_performance.png)
+
+### Data Quality
 ![Data Quality](dashboard/04_data_quality.png)
-```
 
 ## Additional Portfolio Evidence
 
-```markdown
+### Dataflow pipeline graph
 ![Dataflow pipeline graph](docs/dataflow_pipeline_graph.png)
+
+### Precision / recall thresholds
 ![Precision recall thresholds](docs/precision_recall_thresholds.png)
-```
 
 Recommended debugging screenshots:
 
