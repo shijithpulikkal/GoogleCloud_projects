@@ -252,7 +252,7 @@ The repository preserves dashboard screenshots so the analysis remains visible e
 ## Repository Structure
 
 ```text
-bq-finops-observatory/
+project-1-finops-observatory/
 |
 +-- sql/
 |   +-- 01_base_view.sql
@@ -269,9 +269,6 @@ bq-finops-observatory/
 |   +-- 02_antipatterns.png
 |   +-- 03_before_after.png
 |   +-- 04_billing_export.png
-|   +-- architecture.drawio
-|   +-- architecture.png
-|   +-- bigquery_finops_demo.mp4
 |
 +-- data_sample/
 |   +-- jobs_history_sample.csv
@@ -279,6 +276,7 @@ bq-finops-observatory/
 |   +-- recommendations.csv
 |   +-- recommendations.md
 |
++-- Bigquery_FinOpsObservatory.png   (architecture diagram)
 +-- README.md
 ```
 

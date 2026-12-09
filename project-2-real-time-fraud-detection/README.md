@@ -446,19 +446,12 @@ The Looker Studio report contains four pages.
 ### Precision / recall thresholds
 ![Precision recall thresholds](docs/precision_recall_thresholds.png)
 
-Recommended debugging screenshots:
-
-```text
-docs/dedup_before_fix.png
-docs/dedup_after_fix.png
-```
-
-These preserve the evidence that the initial production stream exposed duplicates and that the corrected run reached zero duplicates.
+The [Data Quality](#data-quality) dashboard page above records the deduplication fix: the initial stream exposed duplicate writes, and the corrected run produced 3,005 rows with 3,005 unique transaction IDs and zero duplicates.
 
 ## Repository Structure
 
 ```text
-gcp-fraud-stream-detector/
+project-2-real-time-fraud-detection/
 |
 +-- generator/
 |   +-- simulate_transactions.py
@@ -481,13 +474,8 @@ gcp-fraud-stream-detector/
 |   +-- 04_data_quality.png
 |
 +-- docs/
-|   +-- architecture.drawio
-|   +-- architecture.png
 |   +-- dataflow_pipeline_graph.png
-|   +-- dedup_before_fix.png
-|   +-- dedup_after_fix.png
 |   +-- precision_recall_thresholds.png
-|   +-- fraud_stream_demo.mp4
 |
 +-- data_sample/
 |   +-- transactions_stream_sample.csv
@@ -496,6 +484,7 @@ gcp-fraud-stream-detector/
 |   +-- threshold_evaluation.csv
 |   +-- data_quality_summary.csv
 |
++-- fraud_detection.png   (architecture diagram)
 +-- README.md
 ```
 
